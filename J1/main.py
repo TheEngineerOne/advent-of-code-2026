@@ -1,4 +1,7 @@
 from collections import Counter
+import math
+
+n = 3
 
 
 def main():
@@ -7,9 +10,12 @@ def main():
         for line in file:
             value = line.strip()
             if value:
-                counts[value] += 1
-    for value, count in counts.most_common():
-        print(f"{value}: {count}")
+                counts[int(value)] += 1
+    top_keys = [key for key, _ in counts.most_common(n)]
+    product = math.prod(top_keys)
+
+    print("Top keys:", top_keys)
+    print("Product:", product)
 
 
 if __name__ == "__main__":
