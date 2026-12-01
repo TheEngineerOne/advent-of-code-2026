@@ -6,7 +6,7 @@ n = 3
 
 def main():
     counts = Counter()
-    with open("example.txt", "r") as file:
+    with open("input.txt", "r") as file:
         for line in file:
             value = line.strip()
             if value:
