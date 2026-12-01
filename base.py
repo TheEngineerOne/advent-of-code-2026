@@ -1,0 +1,25 @@
+#!/usr/bin/env python
+
+from pathlib import Path
+import sys
+
+
+def get_lines(path: str | Path, *, keep_empty: bool = False) -> list[str]:
+    """Read a text file line by line without trailing newline characters."""
+    lines: list[str] = []
+    with open(path, "r", encoding="utf-8") as file:
+        for line in file:
+            cleaned = line.rstrip("\r\n")
+            if keep_empty or cleaned.strip():
+                lines.append(cleaned)
+    return lines
+
+
+def main() -> None:
+    path = sys.argv[1] if len(sys.argv) > 1 else "example.txt"
+    lines = get_lines(path)
+    print(f"Loaded {len(lines)} lines from {path}")
+
+
+if __name__ == "__main__":
+    main()
