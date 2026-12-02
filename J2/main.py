@@ -23,9 +23,13 @@ def main() -> None:
     lines = get_lines(path)
     print(f"Loaded {len(lines)} lines from {path}")
     instructions = lines[0]
+    if len(instructions) < 100:
+        print(instructions)
+    # star 1
     pos = 0
     count1 = 0
     for instruction in instructions:
+        occurrences[instruction] += 1
         if instruction == pattern[pos]:
             count1 += 6
             continue
@@ -33,7 +37,20 @@ def main() -> None:
             pos += 1
             pos = pos % len(pattern)
             count1 += 1
-    print(count1)
+    print(f"star 1 automaton: {count1}")
+    # star 2
+    pos = 0
+    count2 = 0
+    for _ in instructions:
+        weights = {
+            target: (0 if occurrences[target] == 0 else ((idx - pos) % 6 or 6))
+            for idx, target in enumerate(pattern)
+        }
+        best_target = max(weights, key=weights.get)
+        occurrences[best_target] -= 1
+        count2 += weights[best_target]
+        pos = pattern.index(best_target)
+    print(f"star 2 automaton: {count2}")
 
 
 if __name__ == "__main__":
