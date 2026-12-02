@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 pattern = "roygbv"
+occurrences = {char: 0 for char in pattern}
 
 
 def get_lines(path: str | Path, *, keep_empty: bool = False) -> list[str]:
@@ -22,6 +23,17 @@ def main() -> None:
     lines = get_lines(path)
     print(f"Loaded {len(lines)} lines from {path}")
     instructions = lines[0]
+    pos = 0
+    count1 = 0
+    for instruction in instructions:
+        if instruction == pattern[pos]:
+            count1 += 6
+            continue
+        while instruction != pattern[pos]:
+            pos += 1
+            pos = pos % len(pattern)
+            count1 += 1
+    print(count1)
 
 
 if __name__ == "__main__":
